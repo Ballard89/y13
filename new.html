@@ -352,7 +352,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
     Please Only order if you would be able to pay!
   </p>
 
- <iframe
+<iframe
   src="https://crm-one-chi-64.vercel.app/f/y13-form"
   title="Order form"
   width="100%"
@@ -368,6 +368,17 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
   window.addEventListener("message", function (event) {
     var data = event.data;
     if (event.origin !== formOrigin || event.source !== iframe.contentWindow) return;
+    if (data && data.type === "crm-order-form-success" && typeof data.url === "string") {
+      var target;
+      try {
+        target = new URL(data.url);
+      } catch {
+        return;
+      }
+      if (target.protocol !== "http:" && target.protocol !== "https:") return;
+      window.location.assign(target.href);
+      return;
+    }
     if (!data || data.type !== "crm-order-form-height") return;
     if (typeof data.height !== "number" || !Number.isFinite(data.height)) return;
     iframe.style.height = Math.min(Math.max(Math.ceil(data.height), 320), 10000) + "px";
